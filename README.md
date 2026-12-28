@@ -28,10 +28,10 @@ Patches for personal use, in one bundle for [Universal Patch Manager](https://gi
 
 ## Install
 
-1. Add the address of this repository as a patch source in UPM, or import the `.mpp` file of a release.
+1. Add `https://github.com/mikhail5555/revanced-patches` as a patch source in UPM, or import the `.mpp` file from [`bundle/`](bundle).
 2. Patch the original app, never one that is already patched.
 
-UPM opens the repository without logging in, so as a source it only works if the repository is public. It uses the first `.mpp` file of the newest release.
+UPM reads `patches-bundle.json`, which points to the newest file in `bundle/`. It does that without logging in, so the repository has to stay public.
 
 ## Build and test
 

@@ -62,8 +62,13 @@ The tests don't cover drawing on screen or the real servers. Try those on a phon
 - Use patcher functions that exist in version 2.9.0, the oldest one that UPM may use.
 - Never commit APKs, decompiled app code, tokens or signing keys.
 
-## Release
+## Publish a new version
 
-1. Raise `VERSION`, build and run the tests.
-2. Commit, tag (`v1.1.0`) and push.
-3. Create a release for the tag with `build/patches-<version>.mpp`. Attach exactly one `.mpp`, because UPM takes the first.
+Patch managers read `patches-bundle.json` in the root of the `main` branch and download the file it points to.
+
+1. Raise `VERSION`. Without a higher version, installed bundles don't update.
+2. Run `./build.sh` and the tests.
+3. Run `./publish.sh "What changed"`. It writes `patches-bundle.json` and `bundle/`.
+4. Commit and push to `main`.
+
+Don't also make GitHub releases with an `.mpp` file: UPM prefers a release over `patches-bundle.json`, so it would stay on that release when a newer version is only pushed.
