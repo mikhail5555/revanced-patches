@@ -16,10 +16,20 @@ Set these to where you downloaded the tools (versions that work): `MORPHE` (morp
 
 ```sh
 ./build.sh
-test/test.sh Marktplaats.apk Pepper.apk
+test/test.sh Marktplaats.apk Pepper.apk   # patches the apps and converts Marktplaats first, takes minutes
+test/test.sh --tests-only                 # after changing only the tests
 ```
 
-The tests don't cover drawing on screen, the homepage or the real servers. Try those on a phone.
+| Test in `test/cases` | Checks |
+| --- | --- |
+| `SearchTest` | the app's own search code: loading pages, order, totals, sorting, errors |
+| `FilterTest` | what each switch hides, also the optional ones, and the homepage |
+| `NotificationTest` | the certificate that is sent when registering for notifications |
+| `MapsTest` | whether maps come from MicroG-RE or Google |
+
+`test/android` has stand-ins for Android and app classes that can't run on a computer, `test/tools` converts the app. Write a test that fails before you fix a bug.
+
+The tests don't cover drawing on screen or the real servers. Try those on a phone.
 
 ## Update for a new app version
 
