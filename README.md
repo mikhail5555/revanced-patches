@@ -33,7 +33,41 @@ Patches for personal use, in one bundle for [Universal Patch Manager](https://gi
 
 UPM opens the repository without logging in, so as a source it only works if the repository is public. It uses the first `.mpp` file of the newest release.
 
-Changing the code: see [AGENT.md](AGENT.md).
+## Build and test
+
+This runs on Linux, with JDK 21, Python 3, `unzip` and these tools:
+
+| Variable | Set it to |
+| --- | --- |
+| `MORPHE` | `morphe-desktop-2.8.0-all.jar` from [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.8.0) |
+| `D8` | `lib/jadx-1.5.1-all.jar` from the [jadx](https://github.com/skylot/jadx/releases/tag/v1.5.1) zip |
+| `KOTLINC` | `bin/kotlinc` from the [Kotlin 2.5.0](https://github.com/JetBrains/kotlin/releases/tag/v2.5.0) compiler zip |
+| `APKTOOL` | the jar of [Apktool 2.11.1](https://github.com/iBotPeaches/Apktool/releases/tag/v2.11.1) |
+| `DEX2JAR` | the unpacked folder of [dex2jar 2.4](https://github.com/pxb1988/dex2jar/releases/tag/v2.4) |
+| `MICROG_APK` | optional, for all map tests: the APK of [Morphe's MicroG 8](https://github.com/MorpheApp/morphe-microg/releases) |
+
+```sh
+export MORPHE=~/tools/morphe-desktop-2.8.0-all.jar   # and the others
+
+./build.sh                                # makes build/patches-<version>.mpp
+test/test.sh Marktplaats.apk Pepper.apk   # patches the apps and tests the result, takes minutes
+test/test.sh --tests-only                 # quick, after changing only the tests
+```
+
+After changing a patch, run the first two again. Use the original APKs of the versions above. The Pepper one is optional. They are not in this repository.
+
+The Marktplaats tests run the app's own, patched code against a fake server:
+
+| Test | Checks |
+| --- | --- |
+| `SearchTest` | loading pages, order, totals, sorting and errors |
+| `FilterTest` | what each patch hides, and the homepage |
+| `NotificationTest` | the certificate that is sent when registering for notifications |
+| `MapsTest` | whether maps come from MicroG-RE or Google |
+
+For Pepper there is only a check that the patch applies. What is drawn on screen and the real servers are not tested, so try changes on a phone too.
+
+How the code works and how to update it for a new app version: see [AGENT.md](AGENT.md).
 
 ## Credits
 
